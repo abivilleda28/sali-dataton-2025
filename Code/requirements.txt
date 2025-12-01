@@ -1,0 +1,61 @@
+# ============================================================================
+# REQUIREMENTS.TXT - Sistema de Análisis de Declaraciones Patrimoniales
+# ============================================================================
+# 
+# Instalación: pip install -r requirements.txt
+# 
+# Nota: Las librerías marcadas como (opcional) permiten funcionalidades
+#       adicionales pero el sistema puede funcionar sin ellas usando
+#       métodos alternativos.
+# ============================================================================
+
+# ============================================================================
+# DEPENDENCIAS PRINCIPALES (REQUERIDAS)
+# ============================================================================
+
+# Manipulación de datos
+pandas>=1.5.0,<3.0.0
+numpy>=1.20.0,<3.0.0
+
+# Procesamiento paralelo y utilidades
+tqdm>=4.64.0
+
+# Lectura/escritura de archivos Excel
+openpyxl>=3.0.0
+
+# Procesamiento de archivos JSON grandes (streaming)
+ijson>=3.1.0
+
+# ============================================================================
+# DEPENDENCIAS OPCIONALES (RECOMENDADAS)
+# ============================================================================
+
+# Machine Learning - One-Class SVM para detección de anomalías
+# Si no está disponible, el sistema usa métodos estadísticos alternativos
+scikit-learn>=1.0.0,<2.0.0
+
+# Visualización (solo para análisis en notebook)
+matplotlib>=3.5.0
+seaborn>=0.12.0
+
+# ============================================================================
+# NOTAS ADICIONALES
+# ============================================================================
+#
+# Librerías built-in de Python (no requieren instalación):
+# - json
+# - sqlite3
+# - os
+# - datetime
+# - concurrent.futures
+#
+# Compatibilidad:
+# - Python 3.7 o superior
+# - Compatible con NumPy 1.x y 2.x (con ajustes automáticos)
+#
+# Problemas conocidos:
+# - NumPy 2.x puede tener incompatibilidades con algunas versiones de
+#   scikit-learn y seaborn. Si encuentras errores, considera usar:
+#   pip install "numpy<2.0" "scikit-learn<1.4"
+# ============================================================================
+
