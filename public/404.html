@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>404</title>
+    <meta http-equiv="refresh" content="0;url=./" />
+    <script>
+      // For GitHub Pages SPA routing: redirect to root and let client-side router handle
+      const base = document.location.pathname.replace(/404.html$/, '');
+      const redirect = base.endsWith('/') ? base : base + '/';
+      document.location.replace(redirect);
+    </script>
+  </head>
+  <body></body>
+</html>
