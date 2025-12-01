@@ -4,6 +4,8 @@ import Carousel from '../components/Carousel';
 import DashboardAlertas from '../components/DashboardAlertas';
 import DashboardAllDatabases from '../components/DashboardAllDatabases';
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState('all');
 
@@ -13,7 +15,7 @@ export default function Home() {
       <section className="relative bg-blue-900 text-white overflow-hidden" style={{ height: '400px' }}>
         <div className="absolute inset-0">
           <img 
-            src="/images/tortilla.png" 
+            src={`${basePath}/images/tortilla.png`} 
             alt="Background" 
             style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.3 }}
           />

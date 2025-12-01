@@ -1,6 +1,8 @@
 'use client';
 import { useState, useEffect } from 'react';
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 export default function Carousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isClient, setIsClient] = useState(false);
@@ -13,19 +15,19 @@ export default function Carousel() {
     {
       title: '1. Extracción y Transformación de Datos (ETL)',
       description: 'Proceso automatizado de extracción de datos desde diversas fuentes, limpieza y normalización para su análisis.',
-      image: '/images/database.png',
+      image: `${basePath}/images/database.png`,
       bgColor: 'bg-blue-600'
     },
     {
       title: '2. Modelo de Inteligencia Artificial',
       description: 'Algoritmos de machine learning entrenados para detectar patrones anómalos y comportamientos sospechosos.',
-      image: '/images/redes-neuronales.jpg',
+      image: `${basePath}/images/redes-neuronales.jpg`,
       bgColor: 'bg-purple-600'
     },
     {
       title: '3. Análisis de Grafos y Relaciones',
       description: 'Visualización de conexiones entre entidades para identificar redes de corrupción y conflictos de interés.',
-      image: '/images/cerebro-conexiones.jpg',
+      image: `${basePath}/images/cerebro-conexiones.jpg`,
       bgColor: 'bg-indigo-600'
     },
     {
