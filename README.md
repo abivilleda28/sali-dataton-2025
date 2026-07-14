@@ -1,103 +1,84 @@
-# SALI - Sistema de Análisis de Alertas
+# SALI — Sistema de Análisis de Alertas
 
-Dashboard de análisis de declaraciones patrimoniales con detección de anomalías.
+Dashboard web para el **análisis y detección de anomalías en declaraciones patrimoniales** de servidores públicos. Proyecto desarrollado durante el [**Datatón 2025**](https://dataton2025.plataformadigitalnacional.org/) de la Plataforma Digital Nacional, por el equipo **Tortilla con sal**.
 
-## 🚀 Configuración de GitHub Pages
+🔗 **Demo en vivo:** https://abivilleda28.github.io/Dataton-2025---Tortilla-con-sal/
 
-### 1. Activar GitHub Pages
-1. Ve a: https://github.com/Antoniowtd/Dataton-2025---Tortilla-con-sal/settings/pages
-2. En "Build and deployment":
-   - **Source**: Selecciona "GitHub Actions" (NO "Deploy from a branch")
-3. Guarda los cambios
+---
 
-### 2. Configurar Secrets
-1. Ve a: https://github.com/Antoniowtd/Dataton-2025---Tortilla-con-sal/settings/secrets/actions
-2. Click en "New repository secret"
-3. Agrega estos secrets:
+## ⚠️ Aviso sobre los datos
 
-**SECRET 1:**
-- Name: `NEXT_PUBLIC_API_BASE`
-- Value: La URL de tu backend (ej: `https://tu-backend.onrender.com` o `http://localhost:8000` para pruebas)
+> **Los datos que se muestran en esta demo son HIPOTÉTICOS y fueron generados únicamente con fines ilustrativos.**
+>
+> Este despliegue **no contiene ni expone datos reales** de declaraciones patrimoniales ni información personal de servidor público alguno. Las instituciones, cifras, marcas de vehículos y porcentajes de anomalías del dashboard son valores de muestra inventados (ver `components/staticData.js`), pensados solo para demostrar el funcionamiento de la interfaz.
+>
+> El motor de análisis real (procesamiento de las bases de datos originales) vive en el backend y no forma parte de este sitio estático.
 
-**SECRET 2:**
-- Name: `BASE_PATH`
-- Value: `/Dataton-2025---Tortilla-con-sal`
+---
 
-### 3. Activar el Workflow
-1. Ve a: https://github.com/Antoniowtd/Dataton-2025---Tortilla-con-sal/actions
-2. Si ves el workflow "Deploy to GitHub Pages", haz click en él
-3. Click en "Run workflow" → "Run workflow"
-4. Espera 2-3 minutos a que termine
+## 🧩 ¿Qué hace el proyecto?
 
-### 4. Verificar el despliegue
-Tu sitio estará en: https://antoniowtd.github.io/Dataton-2025---Tortilla-con-sal/
+SALI procesa declaraciones patrimoniales y genera **alertas automáticas** ante posibles inconsistencias:
 
-## 🖥️ Desarrollo Local
+- 🚗 **Vehículos no declarados** o con datos inconsistentes
+- 📈 **Crecimientos patrimoniales** fuera de rango
+- 💰 **Anomalías en ingresos** declarados
+- 📊 Detección estadística de valores atípicos (método IQR / One-Class SVM)
 
-### Frontend (Next.js)
+La interfaz presenta estos hallazgos en **dashboards interactivos** con gráficas de barras, pastel y comparativas entre bases de datos.
+
+## 🛠️ Tecnologías
+
+| Capa | Stack |
+|------|-------|
+| Frontend | Next.js (App Router), React, Tailwind CSS v4, Recharts |
+| Backend  | FastAPI, pandas, SQLite |
+| Análisis | Python, scikit-learn (One-Class SVM), procesamiento por streaming |
+| Deploy   | GitHub Actions → GitHub Pages (exportación estática) |
+
+## 💻 Ejecutar en local
+
+**Frontend (Next.js):**
 ```bash
 npm install
 npm run dev
 ```
 Abre http://localhost:3000
 
-### Backend (FastAPI)
+**Backend (FastAPI) — opcional, para usar datos reales:**
 ```bash
 cd backend
-pip install fastapi uvicorn pandas sqlalchemy
+pip install fastapi uvicorn pandas
 python -m uvicorn main:app --reload
 ```
 API en http://localhost:8000
 
-## 📊 Estructura del Proyecto
+> Nota: el sitio publicado en GitHub Pages usa los datos hipotéticos de `components/staticData.js`.
+> Para conectar el backend real, ajusta las llamadas en los componentes del dashboard.
+
+## 📁 Estructura
+
 ```
-├── app/              # Páginas de Next.js
-├── components/       # Componentes React
-├── backend/          # API FastAPI
-│   └── main.py
-├── public/           # Imágenes y archivos estáticos
-└── .github/
-    └── workflows/
-        └── pages.yml # GitHub Actions
+├── app/              # Páginas de Next.js (App Router)
+├── components/       # Componentes React + datos de muestra (staticData.js)
+├── backend/          # API FastAPI (análisis real, no se despliega en Pages)
+├── Code/             # Script de análisis y detección de anomalías (Python)
+├── public/           # Imágenes y recursos estáticos
+└── .github/workflows/pages.yml   # Despliegue automático a GitHub Pages
 ```
 
-## ⚠️ Notas Importantes
-- El backend debe desplegarse por separado (Render, Railway, Fly.io)
-- Los archivos `.db` no se suben a GitHub (están en .gitignore)
-- GitHub Pages solo sirve el frontend estático
+## 👥 Créditos — Equipo "Tortilla con sal"
 
-## Deploy Frontend to GitHub Pages
+Proyecto colaborativo desarrollado para el [Datatón 2025](https://dataton2025.plataformadigitalnacional.org/) de la Plataforma Digital Nacional:
 
-1. Set API base env for production:
-	- On Pages build or locally before `next build`, set `NEXT_PUBLIC_API_BASE` to your deployed backend URL, e.g. `https://your-api.onrender.com`.
-	- If publishing under a repo path, set `BASE_PATH="/Dataton-2025---Tortilla-con-sal"`.
-2. Static export:
-	```pwsh
-	$env:NEXT_PUBLIC_API_BASE = "https://your-api.example.com"
-	$env:BASE_PATH = "/Dataton-2025---Tortilla-con-sal"
-	npm run build
-	npm run export
-	```
-	Output will be in `out/`.
-3. Publish `out/` to GitHub Pages.
+- **Abigail Flores Villeda** — [@abivilleda28](https://github.com/abivilleda28)
+- **Antonio** — [@Antoniowtd](https://github.com/Antoniowtd)
+- **César Martínez**
 
-## Deploy Backend (FastAPI)
-GitHub Pages cannot run a backend. Deploy FastAPI on Render/Railway/Fly.io:
-- Build a service, set `CORS` to allow your Pages domain.
-- Note the public URL and set it as `NEXT_PUBLIC_API_BASE`.
+La autoría del proyecto es compartida por todo el equipo.
 
-## Development
-- Frontend dev: `npm run dev`
-- Backend dev:
-  ```pwsh
-  cd backend
-  python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
-  ```
-Repositorio de proyecto
+---
 
-## Recharts Example
-- **File**: `recharts-example.html` — a minimal example using CDN React + `recharts`.
-- **How to run**: open `recharts-example.html` in your browser. It uses UMD builds from `unpkg` and Babel for in-browser JSX (for demo only).
+### Nota sobre este repositorio
 
-Notes:
-- This example is intentionally self-contained and requires no build step. For production use, prefer a bundler (Vite, Webpack) and install `react`, `react-dom`, and `recharts` from npm.
+Este repositorio es una versión **independiente y adaptada para portafolio** del proyecto original del datatón, con los datos reemplazados por datos hipotéticos y ajustes para su publicación como sitio estático.
