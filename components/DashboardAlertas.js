@@ -1,8 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
-
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8000';
+import { DASHBOARD_STATS } from './staticData';
 
 const humanize = (str) => {
   return str.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
@@ -13,26 +12,9 @@ export default function DashboardAlertas() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/dashboard-stats`)
-      .then(res => res.json())
-      .then(data => {
-        setStats(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error('Error:', err);
-        setStats({
-          alertas_por_institucion: [
-            { institucion: 'Ejemplo 1', count: 10 },
-            { institucion: 'Ejemplo 2', count: 15 }
-          ],
-          tipos_anomalias: [
-            { tipo: 'Tipo A', count: 8 },
-            { tipo: 'Tipo B', count: 12 }
-          ]
-        });
-        setLoading(false);
-      });
+    // Datos estáticos (ver components/staticData.js) — GitHub Pages no corre el backend.
+    setStats(DASHBOARD_STATS);
+    setLoading(false);
   }, []);
 
   if (loading) {

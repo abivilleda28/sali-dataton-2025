@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const basePath = process.env.BASE_PATH || '';
+const basePath = process.env.BASE_PATH || '/Dataton-2025---Tortilla-con-sal';
 
 const nextConfig = {
   output: 'export',

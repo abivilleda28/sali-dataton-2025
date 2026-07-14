@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
+import { DATABASE_NAMES, DATABASE_DATA } from './staticData';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8000';
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#82ca9d', '#ffc658', '#ff7c7c'];
 
 const humanize = (str) => {
@@ -20,36 +20,22 @@ export default function DashboardAllDatabases() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/database-names`)
-      .then(res => res.json())
-      .then(data => {
-        setDatabases(data.databases || []);
-        if (data.databases && data.databases.length > 0) {
-          setSelectedDb(data.databases[0]);
-        }
-      })
-      .catch(err => console.error('Error fetching databases:', err));
+    // Datos estáticos (ver components/staticData.js) — GitHub Pages no corre el backend.
+    setDatabases(DATABASE_NAMES);
+    if (DATABASE_NAMES.length > 0) {
+      setSelectedDb(DATABASE_NAMES[0]);
+    }
   }, []);
 
   useEffect(() => {
     if (!selectedDb) return;
 
     setLoading(true);
-    Promise.all([
-      fetch(`${API_BASE}/api/database/${selectedDb}/charts`).then(r => r.json()),
-      fetch(`${API_BASE}/api/database/${selectedDb}/anomalies`).then(r => r.json()),
-      fetch(`${API_BASE}/api/database/${selectedDb}/stats`).then(r => r.json())
-    ])
-      .then(([charts, anom, st]) => {
-        setChartsData(charts.charts || []);
-        setAnomalies(anom.anomalies || {});
-        setStats(st || {});
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error('Error:', err);
-        setLoading(false);
-      });
+    const dbData = DATABASE_DATA[selectedDb] || {};
+    setChartsData(dbData.charts || []);
+    setAnomalies(dbData.anomalies || {});
+    setStats(dbData.stats || {});
+    setLoading(false);
   }, [selectedDb]);
 
   const formatChartData = (chart) => {
