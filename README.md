@@ -2,7 +2,7 @@
 
 Dashboard web para el **análisis y detección de anomalías en declaraciones patrimoniales** de servidores públicos. Proyecto desarrollado durante el [**Datatón 2025**](https://dataton2025.plataformadigitalnacional.org/) de la Plataforma Digital Nacional, por el equipo **Tortilla con sal**.
 
-🔗 **Demo en vivo:** https://abivilleda28.github.io/Dataton-2025---Tortilla-con-sal/
+🔗 **Demo en vivo:** https://abivilleda28.github.io/sali-dataton-2025/
 
 ---
 
